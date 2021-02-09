@@ -8,12 +8,11 @@ Training data have been collected from both Node Exporter and Amari Exporter. Be
 ### Training
 For training the architecture of an Autoencoder has been used. Model consisted of 9 Bidirectional LSTM layers and one Dense layer at the end.  
 
-[[https://github.com/5genesis/Security-Framework/tree/main/anomaly%20detection/ui/static/images/training.png | width 300]]
-
+[[https://github.com/5genesis/Security-Framework/blob/main/anomaly%20detection/ui/static/images/training1.png | width 300]]
 
 As activation function ReLu is used. SGD with Nesterov momentum has been selected as optimizer, with learning rate equal to 0.01. As validation dataset 10% of the trainset has been used. The model is trained for 50 epochs.  
 
-[[https://github.com/5genesis/Security-Framework/blob/main/anomaly%20detection/ui/static/images/training1.png | width 300]]
+[[https://github.com/5genesis/Security-Framework/blob/main/anomaly%20detection/ui/static/images/training.png | width 300]]
 
 
 ### Evaluation
