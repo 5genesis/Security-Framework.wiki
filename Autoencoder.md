@@ -6,13 +6,13 @@ Below are the stages that autoencoder functions:
 Training data have been collected from both Node Exporter and Amari Exporter. Because of these two different systems, there is a small difference in timestamps for these metrics. For this reason the training dataset is resampled every 15 seconds, to synchronize records from these two exporters. For training, the following features have been selected: CPU percentage rate, RAM percentage rate, RX/TX CPU percentage rate, rate of transmitted/received bytes and rate of bytes downloaded/uploaded from 5G interface. These features are normalized using Min-Max Normalization. The min & max values that will be used for normalization will be saved in a JSON file. After resampling and normalize the dataset is split in sequences, with four steps per sequence, where the first three records will be used to predict the fourth.  
 
 ### Training
-For training the architecture of an Autoencoder has been used. Model consisted of 9 Bidirectional LSTM layers and one Dense layer at the end.
+For training the architecture of an Autoencoder has been used. Model consisted of 9 Bidirectional LSTM layers and one Dense layer at the end.  
 
-[[https://github.com/5genesis/Security-Framework/tree/main/anomaly%20detection/ui/static/images/training1.png | width 300]]
+[[https://github.com/5genesis/Security-Framework/tree/main/anomaly%20detection/ui/static/images/training.png | width 300]]
 
 As activation function ReLu is used. SGD with Nesterov momentum has been selected as optimizer, with learning rate equal to 0.01. As validation dataset 10% of the trainset has been used. The model is trained for 50 epochs.  
 
-[[https://github.com/5genesis/Security-Framework/blob/main/anomaly%20detection/ui/static/images/training.png]]
+[[https://github.com/5genesis/Security-Framework/blob/main/anomaly%20detection/ui/static/images/training1.png | width 300]]
 
 
 ### Evaluation
