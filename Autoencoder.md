@@ -21,7 +21,7 @@ If evaluation is enabled, trained model will be loaded and used for testing in t
 ### Testing
 Trained model will be used in order to predict the next features’ values in the time series. Because it is trained in normal traffic it will predict these values considering that the incoming traffic is normal. If the RMSE between the predicted and actual value is above a set threshold this record will be considered as anomaly. Algorithm fetches the last received from an Influx DB every 15 seconds. For predicting the next value, a sliding window with size equal to 30, keeping only last records is used. Fetched records are been preprocessed and normalized before used by the model for predicting. After prediction the RMSEs between the actual and predicted values are calculated and compared with set thresholds, to identify if the record considers an anomaly or not. A possible cause of the anomaly is also saved in the database with the detected anomalies or an ‘unknown cause’ will be set if the cause cannot be identified. A proposed thresholds JSON file for testing is the follow:  
 
-```
+```bash
 {"cpu_threshold": 0.05, "mem_threshold": 0.1, "cpu_tx_threshold": 0.1, 
 "cpu_rx_threshold": 0.1, "net_up_threshold": 0.501, 
 "net_down_threshold": 0.501, "net_5g_up_threshold": 0.501, 
